@@ -1,12 +1,35 @@
 # filetree
 
-A live tree of a folder in the terminal. The tree changes when files are created or deleted, and
-each new file gets a green **✚ new** mark for 5 minutes. The layout is made for a narrow pane at
-the side of the screen.
+A live tree of a folder in the terminal, made to run beside a coding agent. Put Claude Code in one
+pane of [Herdr](https://herdr.dev) or tmux, and filetree in a narrow pane beside it. Each file that
+the agent creates appears in the tree at once, with a green **✚ new** mark for 5 minutes.
+Double-click a file to open it, for example an HTML page in Chrome.
 
 <p align="center">
-  <img src="demo.svg" alt="filetree in a narrow terminal pane: new files appear with a new mark, and the menu expands and collapses the tree" width="680">
+  <img src="demo.svg" alt="A Herdr session with Claude Code in the left pane and filetree in a narrow right pane. Each file that Claude writes appears in filetree with a new mark. A double-click on report.html opens it in Chrome." width="900">
 </p>
+
+The demo is a recording of a real Herdr session with the real filetree. The agent pane is a
+script in the style of Claude Code.
+
+## Use it with Herdr or tmux
+
+In Herdr, split the pane of your agent to the right, and run `filetree` in the new pane:
+
+```sh
+herdr pane split --current --direction right --ratio 0.7 --no-focus
+herdr pane run <new-pane-id> filetree
+```
+
+In tmux, split the window and run filetree in a pane that is 45 columns wide. tmux does not read
+shell aliases, so give the full path:
+
+```sh
+tmux split-window -h -l 45 ~/code/filetree/filetree.py
+```
+
+filetree works well from about 30 columns. In a narrow pane, the menu and the status bar go on
+more rows.
 
 ## Features
 
